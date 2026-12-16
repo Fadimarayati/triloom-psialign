@@ -1,0 +1,16 @@
+{
+  "dataset_name": "Triloom PsiAlign m1Psi RLVR Dataset",
+  "format": "parquet",
+  "splits": {
+    "train": 6,
+    "validation": 2,
+    "test": 4,
+    "dpo_preferences": 94
+  },
+  "sha256": {
+    "train-00000-of-00001.parquet": "61d4c05c892c393463b1d2bdcd53c9d7ba6607a952afd0cb99160f95c98fd9e1",
+    "validation-00000-of-00001.parquet": "fe3045f872f193331edd27fbb79c6fa5367b821f429637814a687356fd79cbd4",
+    "test-00000-of-00001.parquet": "1e562126b97c65935f6d8d603d5095b76b26440af9320edd9b862819e55bb3bf",
+    "dpo_preferences-00000-of-00001.parquet": "5c2732647bd12546111dd0fe8f1d68516c015e960017a10161b9acb39299f8c0"
+  }
+}

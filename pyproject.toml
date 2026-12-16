@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triloom-psialign"
+version = "0.2.0"
+description = "Triloom PsiAlign: Physics-verified RLVR (GRPO & DPO) post-training of HuggingFace RNA codon language models under N1-methylpseudouridine thermodynamics."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Bahjat Fadi Marayati, Ph.D.", email = "314088199+Fadimarayati@users.noreply.github.com"},
+]
+requires-python = ">=3.10"
+keywords = [
+    "mrna",
+    "grpo",
+    "dpo",
+    "rlvr",
+    "peft",
+    "lora",
+    "huggingface",
+    "transformers",
+    "onnx",
+    "pseudouridine",
+    "triloom-bio",
+]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.2",
+    "transformers>=4.44",
+    "peft>=0.12",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+    "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "onnxscript>=0.1",
+]
+space = [
+    "gradio>=4.40",
+]
+dev = [
+    "pytest>=8.0",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "onnxscript>=0.1",
+]
+
+[project.scripts]
+psialign = "triloom_psialign.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
