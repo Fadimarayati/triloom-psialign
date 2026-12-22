@@ -1,8 +1,15 @@
 # Triloom PsiAlign
 
+[![CI](https://github.com/Fadimarayati/triloom-psialign/actions/workflows/ci.yml/badge.svg)](https://github.com/Fadimarayati/triloom-psialign/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![HF Model](https://img.shields.io/badge/🤗%20Model-triloom--psialign--grpo-yellow.svg)](https://huggingface.co/fadimarayati/triloom-psialign-grpo)
+[![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-triloom--psialign--dataset-orange.svg)](https://huggingface.co/datasets/fadimarayati/triloom-psialign-dataset)
+[![HF Space](https://img.shields.io/badge/🤗%20Space-triloom--psialign--demo-blueviolet.svg)](https://huggingface.co/spaces/fadimarayati/triloom-psialign-demo)
+
 **Physics-Verified Post-Training (RLVR / GRPO & DPO) of HuggingFace Codon-Conditioned RNA Language Models Under $N^1$-Methylpseudouridine ($\text{m}^1\Psi$) Thermodynamics**
 
-*Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)*
+*Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)* · **Hugging Face:** [Model (`safetensors`)](https://huggingface.co/fadimarayati/triloom-psialign-grpo) · [Parquet Dataset](https://huggingface.co/datasets/fadimarayati/triloom-psialign-dataset) · [Interactive Space](https://huggingface.co/spaces/fadimarayati/triloom-psialign-demo)
 
 ![Triloom PsiAlign RLVR & ONNX Diagnostics](benchmarks/psialign_rlvr_diagnostics.svg)
 

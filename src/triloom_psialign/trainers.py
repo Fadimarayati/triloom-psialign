@@ -61,9 +61,9 @@ def compute_k3_kl_penalty(
     logprob_policy: torch.Tensor,
     logprob_ref: torch.Tensor,
 ) -> torch.Tensor:
-    """Unbiased non-negative Schulman k3 KL estimator: ``exp(r) - r - 1`` where ``r = log(pi_ref / pi_theta)``."""
+    """Unbiased non-negative Schulman k3 KL estimator: ``expm1(r) - r`` where ``r = log(pi_ref / pi_theta)``."""
     log_ratio = (logprob_ref - logprob_policy).clamp(min=-20.0, max=20.0)
-    return torch.exp(log_ratio) - log_ratio - 1.0
+    return (torch.expm1(log_ratio) - log_ratio).clamp(min=0.0)
 
 
 def compute_dpo_loss(
