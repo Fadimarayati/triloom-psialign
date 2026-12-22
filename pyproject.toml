@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triloom-psialign"
-version = "0.2.0"
+version = "0.2.1"
 description = "Triloom PsiAlign: Physics-verified RLVR (GRPO & DPO) post-training of HuggingFace RNA codon language models under N1-methylpseudouridine thermodynamics."
 readme = "README.md"
 license = {text = "MIT"}
