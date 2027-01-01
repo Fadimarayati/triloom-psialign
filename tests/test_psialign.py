@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,8 @@ import pytest
 import torch
 from datasets import load_dataset
 from transformers import AutoConfig, AutoModelForCausalLM
+
+import triloom_psialign
 
 from triloom_psialign import (
     DPOConfig,
@@ -195,3 +198,18 @@ def test_end_to_end_sft_dpo_grpo_parquet_and_onnx(tmp_path: Path) -> None:
     inf_rep = benchmark_inference_backends(merged, work_dir=tmp_path / "onnx", batch_size=2, seq_len=32, warmup_iters=1, bench_iters=3)
     ort_prof = inf_rep["profiles"][1]
     assert ort_prof["max_abs_logit_diff"] < 1e-4
+
+
+def test_quickstart_colab_notebook_schema_and_syntax() -> None:
+    assert triloom_psialign.__version__ == "0.2.2"
+    nb_path = Path(__file__).resolve().parents[1] / "notebooks" / "psialign_quickstart.ipynb"
+    assert nb_path.exists(), f"Missing quickstart notebook: {nb_path}"
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    assert nb.get("nbformat") == 4
+    code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+    assert len(code_cells) >= 4
+    executed_cells = [c for c in code_cells if c.get("outputs")]
+    assert len(executed_cells) >= 3
+    for idx, cell in enumerate(code_cells):
+        src = "".join(cell.get("source", []))
+        compile(src, f"psialign_quickstart.ipynb#cell-{idx}", "exec")
