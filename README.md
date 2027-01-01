@@ -6,6 +6,7 @@
 [![HF Model](https://img.shields.io/badge/🤗%20Model-triloom--psialign--grpo-yellow.svg)](https://huggingface.co/fadimarayati/triloom-psialign-grpo)
 [![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-triloom--psialign--dataset-orange.svg)](https://huggingface.co/datasets/fadimarayati/triloom-psialign-dataset)
 [![HF Space](https://img.shields.io/badge/🤗%20Space-triloom--psialign--demo-blueviolet.svg)](https://huggingface.co/spaces/fadimarayati/triloom-psialign-demo)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Fadimarayati/triloom-psialign/blob/main/notebooks/psialign_quickstart.ipynb)
 
 **Physics-Verified Post-Training (RLVR / GRPO & DPO) of HuggingFace Codon-Conditioned RNA Language Models Under $N^1$-Methylpseudouridine ($\text{m}^1\Psi$) Thermodynamics**
 
@@ -114,8 +115,9 @@ src/triloom_psialign/
   cli.py                     `psialign` CLI (benchmark, build-dataset, push-hub)
 app_space.py                 Gradio interactive HuggingFace Spaces demo
 docs/methodology.md          Derivations of synonymous masking, GRPO k3-KL, DPO & m1Psi physics
+notebooks/                   Executed Google Colab quickstart (`psialign_quickstart.ipynb`)
 benchmarks/                  Executed JSON report, leaderboard, Model Card, Parquet dataset & SVG
-tests/test_psialign.py       AutoModel/safetensors, PEFT LoRA/DoRA, GRPO/DPO, Parquet & ONNX tests
+tests/test_psialign.py       AutoModel/safetensors, PEFT LoRA/DoRA, GRPO/DPO, Parquet, ONNX & notebook tests
 ```
 
 ## License
